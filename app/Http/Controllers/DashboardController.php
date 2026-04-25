@@ -2,6 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AttendanceLog;
+use App\Models\Employee;
+use App\Models\EmployeeLoan;
+use App\Models\Expense;
+use App\Models\LeaveApplication;
+use App\Models\PayrollItem;
 use App\Models\PrivateNote;
 use App\Modules\Announcements\Repositories\AnnouncementRepository;
 use Illuminate\Http\JsonResponse;
@@ -18,9 +24,27 @@ class DashboardController extends Controller
     public function index(Request $request): View
     {
         $user = $request->user();
+        $today = now()->toDateString();
+        $currentYear = (int) now()->year;
+        $currentMonth = (int) now()->month;
+
+        $activeEmployees = Employee::query()->where('employment_status', 'active')->count();
+        $todayAttendanceLogs = AttendanceLog::query()->whereDate('attendance_date', $today)->count();
+        $monthNetPayroll = PayrollItem::query()
+            ->whereHas('payrollRun', fn ($query) => $query->where('payroll_year', $currentYear)->where('payroll_month', $currentMonth))
+            ->sum('net_payable');
+        $pendingRequests = LeaveApplication::query()->where('status', 'pending')->count()
+            + Expense::query()->whereIn('status', ['submitted', 'pending'])->count()
+            + EmployeeLoan::query()->where('status', 'pending')->count();
 
         return view('hr.dashboard.dashboard', [
             'latestAnnouncements' => $this->announcementRepository->latestPublished(20, $user),
+            'dashboardStats' => [
+                'activeEmployees' => number_format($activeEmployees),
+                'todayAttendanceLogs' => number_format($todayAttendanceLogs),
+                'monthNetPayroll' => number_format((float) $monthNetPayroll, 2),
+                'pendingRequests' => number_format($pendingRequests),
+            ],
             'canCreateAnnouncement' => $user?->hasPermission('announcement.create') ?? false,
             'canViewPrivateNotes' => $user?->hasPermission('note.view-private') ?? false,
             'canCreatePrivateNotes' => $user?->hasPermission('note.create-private') ?? false,

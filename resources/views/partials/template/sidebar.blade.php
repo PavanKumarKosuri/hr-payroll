@@ -5,6 +5,7 @@
                 $s = $sidebarState ?? [];
                 $authUser = auth()->user();
                 $avatarPath = $authUser?->employee?->avatar_path ?: 'assets/img/user/default.jpg';
+                $showLegacyModuleMenus = false;
             @endphp
             <div class="sidebar-header text-center" style="padding: 25px 0; position: relative; top: 0;">
                 <figure class="side-user-bg" style="background-image: url('assets/img/sidebar.jpg'); margin: 0; position: absolute; top: 0; right: 0; bottom: 0; left: 0; opacity: 0.2; background-size: cover; background-position: center center;">
@@ -66,7 +67,7 @@
                     <span style="display:block; font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:rgba(255,255,255,0.65);">Module Menus</span>
                 </li>
 
-                @if(($s['canEmployeeView'] ?? false) || ($s['canEmployeeCreate'] ?? false) || ($s['canEmployeeUpdate'] ?? false) || ($s['canResignationApply'] ?? false) || ($s['canResignationSupervisorApprove'] ?? false) || ($s['canResignationFinalApprove'] ?? false) || ($s['canEmployeeStatusView'] ?? false) || ($s['canDepartmentView'] ?? false) || ($s['canDepartmentCreate'] ?? false) || ($s['canDesignationView'] ?? false) || ($s['canDesignationCreate'] ?? false))
+                @if($showLegacyModuleMenus && (($s['canEmployeeView'] ?? false) || ($s['canEmployeeCreate'] ?? false) || ($s['canEmployeeUpdate'] ?? false) || ($s['canResignationApply'] ?? false) || ($s['canResignationSupervisorApprove'] ?? false) || ($s['canResignationFinalApprove'] ?? false) || ($s['canEmployeeStatusView'] ?? false) || ($s['canDepartmentView'] ?? false) || ($s['canDepartmentCreate'] ?? false) || ($s['canDesignationView'] ?? false) || ($s['canDesignationCreate'] ?? false)))
                     <li id="menu-employees" data-id="menu-employees" class="main {{ ($s['isEmployees'] ?? false) ? 'active' : '' }}">
                         <a class="has-arrow" href="#" aria-expanded="{{ ($s['isEmployees'] ?? false) ? 'true' : 'false' }}">
                             <i class="icon-user"></i>
@@ -104,7 +105,7 @@
                     </li>
                 @endif
 
-                @if(($s['canAttendanceView'] ?? false) || ($s['canAttendanceClock'] ?? false) || ($s['canAttendanceManage'] ?? false) || ($s['canAttendanceReport'] ?? false))
+                @if($showLegacyModuleMenus && (($s['canAttendanceView'] ?? false) || ($s['canAttendanceClock'] ?? false) || ($s['canAttendanceManage'] ?? false) || ($s['canAttendanceReport'] ?? false)))
                     <li id="menu-attendance" data-id="menu-attendance" class="main {{ ($s['isAttendance'] ?? false) ? 'active' : '' }}">
                         <a class="has-arrow" href="#" aria-expanded="{{ ($s['isAttendance'] ?? false) ? 'true' : 'false' }}">
                             <i class="icon-clock"></i>
@@ -130,7 +131,7 @@
                     </li>
                 @endif
 
-                @if(($s['canLeaveView'] ?? false) || ($s['canLeaveManageCategories'] ?? false) || ($s['canLeaveManageQuotas'] ?? false))
+                @if($showLegacyModuleMenus && (($s['canLeaveView'] ?? false) || ($s['canLeaveManageCategories'] ?? false) || ($s['canLeaveManageQuotas'] ?? false)))
                     <li id="menu-leave" data-id="menu-leave" class="main {{ ($s['isLeave'] ?? false) ? 'active' : '' }}">
                         <a class="has-arrow" href="#" aria-expanded="{{ ($s['isLeave'] ?? false) ? 'true' : 'false' }}">
                             <i class="icon-calendar"></i>
@@ -159,6 +160,7 @@
                     </li>
                 @endif
 
+                @if($showLegacyModuleMenus)
                 <li id="menu-payroll" data-id="menu-payroll" class="main {{ request()->routeIs('payroll-runs.*', 'salary-templates.*', 'salary-grades.*') ? 'active' : '' }}">
                     <a class="has-arrow" href="#" aria-expanded="{{ request()->routeIs('payroll-runs.*', 'salary-templates.*', 'salary-grades.*') ? 'true' : 'false' }}">
                         <i class="icon-wallet"></i>
@@ -171,7 +173,9 @@
                         <li class="{{ request()->routeIs('salary-templates.*') ? 'active' : '' }}"><a href="{{ route('salary-templates.index') }}">Salary Templates</a></li>
                     </ul>
                 </li>
+                @endif
 
+                @if($showLegacyModuleMenus)
                 <li id="menu-loan" data-id="menu-loan" class="main {{ request()->routeIs('loans.*') ? 'active' : '' }}">
                     <a class="has-arrow" href="#" aria-expanded="{{ request()->routeIs('loans.*') ? 'true' : 'false' }}">
                         <i class="icon-credit-card"></i>
@@ -182,7 +186,9 @@
                         <li class="{{ request()->routeIs('loans.create') ? 'active' : '' }}"><a href="{{ route('loans.create') }}">Add Loan</a></li>
                     </ul>
                 </li>
+                @endif
 
+                @if($showLegacyModuleMenus)
                 <li id="menu-expenses" data-id="menu-expenses" class="main {{ request()->routeIs('expenses.*') ? 'active' : '' }}">
                     <a class="has-arrow" href="#" aria-expanded="{{ request()->routeIs('expenses.*') ? 'true' : 'false' }}">
                         <i class="icon-tag"></i>
@@ -193,8 +199,9 @@
                         <li class="{{ request()->routeIs('expenses.create') ? 'active' : '' }}"><a href="{{ route('expenses.create') }}">Submit Expense</a></li>
                     </ul>
                 </li>
+                @endif
 
-                @if(($s['canHolidayView'] ?? false) || ($s['canHolidayCreate'] ?? false) || ($s['canHolidayUpdate'] ?? false))
+                @if($showLegacyModuleMenus && (($s['canHolidayView'] ?? false) || ($s['canHolidayCreate'] ?? false) || ($s['canHolidayUpdate'] ?? false)))
                     <li id="menu-holiday" data-id="menu-holiday" class="main {{ ($s['isHoliday'] ?? false) ? 'active' : '' }}">
                         <a class="has-arrow" href="#" aria-expanded="{{ ($s['isHoliday'] ?? false) ? 'true' : 'false' }}">
                             <i class="icon-plane"></i>
@@ -211,6 +218,7 @@
                     </li>
                 @endif
 
+                @if($showLegacyModuleMenus)
                 <li id="menu-reports" data-id="menu-reports" class="main {{ request()->routeIs('reports.*') ? 'active' : '' }}">
                     <a class="has-arrow" href="#" aria-expanded="{{ request()->routeIs('reports.*') ? 'true' : 'false' }}">
                         <i class="icon-chart"></i>
@@ -223,6 +231,7 @@
                         <li class="{{ request()->routeIs('reports.employee') ? 'active' : '' }}"><a href="{{ route('reports.employee') }}">Employee Report</a></li>
                     </ul>
                 </li>
+                @endif
 
                 @if($s['canUserManagementMenu'] ?? false)
                     <li id="menu-user-management" data-id="menu-user-management" class="main {{ ($s['isUserManagement'] ?? false) ? 'active' : '' }}">

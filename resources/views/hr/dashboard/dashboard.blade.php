@@ -1,6 +1,14 @@
 @extends('layouts.backend')
 
 @section('content')
+@php
+    $stats = $dashboardStats ?? [
+        'activeEmployees' => '0',
+        'todayAttendanceLogs' => '0',
+        'monthNetPayroll' => '0.00',
+        'pendingRequests' => '0',
+    ];
+@endphp
 <div class="wrapper-page">
 
     <div class="page-title">
@@ -18,10 +26,10 @@
                             <div class="d-flex">
                                 <div class="align-items-center">
                                     <h4 class="text-white">
-                                        
+                                        {{ $stats['activeEmployees'] }}
                                     </h4>
                                     <h6 class="text-white">
-                                        Today's Sale
+                                        Active Employees
                                     </h6>
                                 </div>
                                 <div class="ms-auto align-items-center">
@@ -37,10 +45,10 @@
                             <div class="d-flex">
                                 <div class="align-items-center">
                                     <h4 class="text-white">
-                                        
+                                        {{ $stats['todayAttendanceLogs'] }}
                                     </h4>
                                     <h6 class="text-white">
-                                        
+                                        Attendance Logs Today
                                     </h6>
                                 </div>
                                 <div class="ms-auto align-items-center">
@@ -56,10 +64,10 @@
                             <div class="d-flex">
                                 <div class="align-items-center">
                                     <h4 class="text-white">
-                                        
+                                        {{ $stats['monthNetPayroll'] }}
                                     </h4>
                                     <h6 class="text-white">
-                                        
+                                        Month Net Payroll
                                     </h6>
                                 </div>
                                 <div class="ms-auto align-items-center">
@@ -75,10 +83,10 @@
                             <div class="d-flex">
                                 <div class="align-items-center">
                                     <h4 class="text-white">
-                                        
+                                        {{ $stats['pendingRequests'] }}
                                     </h4>
                                     <h6 class="text-white">
-                                        Total Products
+                                        Pending Requests
                                     </h6>
                                 </div>
                                 <div class="ms-auto align-items-center">

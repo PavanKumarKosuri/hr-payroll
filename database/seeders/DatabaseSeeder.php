@@ -21,6 +21,7 @@ class DatabaseSeeder extends Seeder
             SystemSettingsSeeder::class,
             AdminUserSeeder::class,
             HrmsModuleSeeder::class,
+            DashboardDummySeeder::class,
         ]);
     }
 }
