@@ -5,6 +5,8 @@ use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\HrmsModuleController;
+use App\Modules\Hrms\Http\Controllers\HrmsOperationsController;
 use App\Modules\Announcements\Http\Controllers\AnnouncementController;
 use App\Modules\Settings\Http\Controllers\SettingsController;
 use App\Modules\Departments\Http\Controllers\DepartmentController;
@@ -19,9 +21,15 @@ use App\Modules\Leaves\Http\Controllers\LeaveBalanceController;
 use App\Modules\Leaves\Http\Controllers\LeaveCategoryController;
 use App\Modules\Leaves\Http\Controllers\LeavePolicyController;
 use App\Modules\SalaryGrades\Http\Controllers\SalaryGradeController;
+use App\Modules\Payroll\Http\Controllers\PayrollRunController;
+use App\Modules\Payroll\Http\Controllers\SalaryTemplateController;
+use App\Modules\Loans\Http\Controllers\LoanController;
+use App\Modules\Expenses\Http\Controllers\ExpenseController;
+use App\Modules\Reports\Http\Controllers\ReportController;
 use App\Modules\Users\Http\Controllers\PermissionController;
 use App\Modules\Users\Http\Controllers\RoleController;
 use App\Modules\Users\Http\Controllers\UserController;
+use App\Models\LoanInstallment;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -124,6 +132,25 @@ Route::middleware(['auth', 'portal.access'])->group(function (): void {
     });
 
     Route::middleware('role.any:super-admin,hr-manager')->group(function (): void {
+
+        Route::prefix('hrms')->name('hrms.')->group(function (): void {
+            Route::get('/recruitments', [HrmsOperationsController::class, 'recruitments'])->name('recruitments');
+            Route::get('/recruitments/create', [HrmsOperationsController::class, 'recruitmentsCreate'])->name('recruitments.create');
+            Route::post('/recruitments', [HrmsOperationsController::class, 'recruitmentsStore'])->name('recruitments.store');
+
+            Route::get('/onboarding', [HrmsOperationsController::class, 'onboarding'])->name('onboarding');
+            Route::get('/onboarding/create', [HrmsOperationsController::class, 'onboardingCreate'])->name('onboarding.create');
+            Route::post('/onboarding', [HrmsOperationsController::class, 'onboardingStore'])->name('onboarding.store');
+
+            Route::get('/lifecycle-ytd', [HrmsModuleController::class, 'lifecycleYtd'])->name('lifecycle-ytd');
+            Route::get('/performance', [HrmsOperationsController::class, 'performance'])->name('performance');
+            Route::get('/performance/create', [HrmsOperationsController::class, 'performanceCreate'])->name('performance.create');
+            Route::post('/performance', [HrmsOperationsController::class, 'performanceStore'])->name('performance.store');
+            Route::get('/advances', [HrmsModuleController::class, 'advances'])->name('advances');
+            Route::get('/salary-payouts', [HrmsModuleController::class, 'salaryPayouts'])->name('salary-payouts');
+            Route::get('/tax-benefits', [HrmsModuleController::class, 'taxBenefits'])->name('tax-benefits');
+            Route::get('/documents-policies', [HrmsModuleController::class, 'documentsPolicies'])->name('documents-policies');
+        });
 
         Route::prefix('employees')->name('employees.')->group(function (): void {
             Route::get('/', [EmployeeController::class, 'index'])->middleware('permission:employee.view')->name('index');
@@ -228,6 +255,54 @@ Route::middleware(['auth', 'portal.access'])->group(function (): void {
             Route::post('/', [PermissionController::class, 'store'])->middleware('permission:role.update')->name('store');
             Route::get('/{permission}/edit', [PermissionController::class, 'edit'])->middleware('permission:role.update')->name('edit');
             Route::put('/{permission}', [PermissionController::class, 'update'])->middleware('permission:role.update')->name('update');
+        });
+
+        // ── Payroll Runs ─────────────────────────────────────────────────────────
+        Route::prefix('payroll/runs')->name('payroll-runs.')->group(function (): void {
+            Route::get('/', [PayrollRunController::class, 'index'])->middleware('permission:payroll.view')->name('index');
+            Route::get('/generate', [PayrollRunController::class, 'create'])->middleware('permission:payroll.generate')->name('create');
+            Route::post('/generate', [PayrollRunController::class, 'store'])->middleware('permission:payroll.generate')->name('store');
+            Route::get('/{payrollRun}', [PayrollRunController::class, 'show'])->middleware('permission:payroll.view')->name('show');
+            Route::patch('/{payrollRun}/approve', [PayrollRunController::class, 'approve'])->middleware('permission:payroll.generate')->name('approve');
+            Route::patch('/{payrollRun}/mark-paid', [PayrollRunController::class, 'markPaid'])->middleware('permission:payroll.generate')->name('mark-paid');
+        });
+
+        // ── Salary Templates ─────────────────────────────────────────────────────
+        Route::prefix('payroll/salary-templates')->name('salary-templates.')->group(function (): void {
+            Route::get('/', [SalaryTemplateController::class, 'index'])->middleware('permission:payroll.view,payroll.manage-salary-templates')->name('index');
+            Route::get('/create', [SalaryTemplateController::class, 'create'])->middleware('permission:payroll.manage-salary-templates')->name('create');
+            Route::post('/', [SalaryTemplateController::class, 'store'])->middleware('permission:payroll.manage-salary-templates')->name('store');
+            Route::get('/{salaryTemplate}/edit', [SalaryTemplateController::class, 'edit'])->middleware('permission:payroll.manage-salary-templates')->name('edit');
+            Route::put('/{salaryTemplate}', [SalaryTemplateController::class, 'update'])->middleware('permission:payroll.manage-salary-templates')->name('update');
+            Route::delete('/{salaryTemplate}', [SalaryTemplateController::class, 'destroy'])->middleware('permission:payroll.manage-salary-templates')->name('destroy');
+        });
+
+        // ── Loans ─────────────────────────────────────────────────────────────────
+        Route::prefix('loans')->name('loans.')->group(function (): void {
+            Route::get('/', [LoanController::class, 'index'])->middleware('permission:loan.view')->name('index');
+            Route::get('/create', [LoanController::class, 'create'])->middleware('permission:loan.create')->name('create');
+            Route::post('/', [LoanController::class, 'store'])->middleware('permission:loan.create')->name('store');
+            Route::get('/{loan}', [LoanController::class, 'show'])->middleware('permission:loan.view')->name('show');
+            Route::patch('/{loan}/approve', [LoanController::class, 'approve'])->middleware('permission:loan.approve')->name('approve');
+        });
+        Route::patch('/loan-installments/{installment}/pay', [LoanController::class, 'payInstallment'])->middleware(['auth', 'portal.access', 'permission:loan.approve'])->name('loan-installments.pay');
+
+        // ── Expenses ──────────────────────────────────────────────────────────────
+        Route::prefix('expenses')->name('expenses.')->group(function (): void {
+            Route::get('/', [ExpenseController::class, 'index'])->middleware('permission:expense.view')->name('index');
+            Route::get('/create', [ExpenseController::class, 'create'])->middleware('permission:expense.create')->name('create');
+            Route::post('/', [ExpenseController::class, 'store'])->middleware('permission:expense.create')->name('store');
+            Route::patch('/{expense}/approve', [ExpenseController::class, 'approve'])->middleware('permission:expense.approve')->name('approve');
+            Route::patch('/{expense}/reject', [ExpenseController::class, 'reject'])->middleware('permission:expense.approve')->name('reject');
+            Route::patch('/{expense}/mark-paid', [ExpenseController::class, 'markPaid'])->middleware('permission:expense.pay')->name('mark-paid');
+        });
+
+        // ── Reports ───────────────────────────────────────────────────────────────
+        Route::prefix('reports')->name('reports.')->group(function (): void {
+            Route::get('/attendance', [ReportController::class, 'attendance'])->middleware('permission:attendance.report,attendance.manage')->name('attendance');
+            Route::get('/employee', [ReportController::class, 'employee'])->middleware('permission:report.view')->name('employee');
+            Route::get('/employee/export', [ReportController::class, 'exportEmployeeCsv'])->middleware('permission:report.export')->name('employee.export');
+            Route::get('/payroll', [ReportController::class, 'payroll'])->middleware('permission:payroll.report')->name('payroll');
         });
     });
 });

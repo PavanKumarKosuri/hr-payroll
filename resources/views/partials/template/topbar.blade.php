@@ -12,7 +12,7 @@
         <div class="app-topbar-left">
             <div class="logo-container" style="min-width: 210px; height: 50px; background-color: rgba(255, 255, 255, 1); text-align:center">
                 <a class="navbar-brand text-start" href="#">
-                    <img src="{{ asset(config('madpos_ui.logo')) }}" alt="Zerithon">
+                    <img src="{{ asset(config('madpos_ui.logo')) }}" alt="Ravuri-HRMS">
                 </a>
             </div>
 

@@ -1,4 +1,4 @@
-@extends('layouts.auth', ['title' => 'ZerithonLabs | Sign In', 'heading' => 'Sign In', 'subtitle' => 'Continue to your ZerithonLabs dashboard.'])
+@extends('layouts.auth', ['title' => 'Ravuri-HRMS | Sign In', 'heading' => 'Sign In', 'subtitle' => 'Continue to your Ravuri-HRMS dashboard.'])
 
 @section('content')
 

@@ -36,6 +36,36 @@
                     </a>
                 </li>
 
+                @if(($s['canEmployeeView'] ?? false) || ($s['canEmployeeCreate'] ?? false) || ($s['canEmployeeUpdate'] ?? false) || ($s['canRoleAssign'] ?? false) || ($s['canAttendanceView'] ?? false) || ($s['canLeaveView'] ?? false))
+                    <li id="menu-hrms-suite" data-id="menu-hrms-suite" class="main {{ request()->routeIs('hrms.*') ? 'active' : '' }}">
+                        <a class="has-arrow" href="#" aria-expanded="{{ request()->routeIs('hrms.*') ? 'true' : 'false' }}">
+                            <i class="icon-briefcase"></i>
+                            <span>HRMS Suite</span>
+                        </a>
+                        <ul aria-expanded="{{ request()->routeIs('hrms.*') ? 'true' : 'false' }}">
+                            <li class="{{ request()->routeIs('hrms.recruitments') ? 'active' : '' }}"><a href="{{ route('hrms.recruitments') }}">Recruitments</a></li>
+                            <li class="{{ request()->routeIs('hrms.onboarding') ? 'active' : '' }}"><a href="{{ route('hrms.onboarding') }}">Onboarding</a></li>
+                            <li class="{{ request()->routeIs('departments.*') ? 'active' : '' }}"><a href="{{ route('departments.index') }}">Departments</a></li>
+                            <li class="{{ request()->routeIs('roles.*') ? 'active' : '' }}"><a href="{{ route('roles.index') }}">Roles Assignation</a></li>
+                            <li class="{{ request()->routeIs('employees.*') ? 'active' : '' }}"><a href="{{ route('employees.index') }}">Employees List</a></li>
+                            <li class="{{ request()->routeIs('hrms.lifecycle-ytd') ? 'active' : '' }}"><a href="{{ route('hrms.lifecycle-ytd') }}">Employee Life-Cycle &amp; YTD</a></li>
+                            <li class="{{ request()->routeIs('hrms.performance') ? 'active' : '' }}"><a href="{{ route('hrms.performance') }}">Performance</a></li>
+                            <li class="{{ request()->routeIs('attendance.*') ? 'active' : '' }}"><a href="{{ route('attendance.index') }}">Shift &amp; Attendance</a></li>
+                            <li class="{{ request()->routeIs('expenses.*') ? 'active' : '' }}"><a href="{{ route('expenses.index') }}">Expense Claims</a></li>
+                            <li class="{{ request()->routeIs('leave-balances.*') || request()->routeIs('leave-applications.*') || request()->routeIs('leave-approvals.*') || request()->routeIs('leave-reports.*') ? 'active' : '' }}"><a href="{{ route('leave-balances.index') }}">Leaves</a></li>
+                            <li class="{{ request()->routeIs('payroll-runs.*') ? 'active' : '' }}"><a href="{{ route('payroll-runs.index') }}">Payrolls</a></li>
+                            <li class="{{ request()->routeIs('hrms.advances') ? 'active' : '' }}"><a href="{{ route('hrms.advances') }}">Advance Payouts &amp; Requests</a></li>
+                            <li class="{{ request()->routeIs('hrms.salary-payouts') ? 'active' : '' }}"><a href="{{ route('hrms.salary-payouts') }}">Salary Payouts</a></li>
+                            <li class="{{ request()->routeIs('hrms.tax-benefits') ? 'active' : '' }}"><a href="{{ route('hrms.tax-benefits') }}">Tax &amp; Benefits</a></li>
+                            <li class="{{ request()->routeIs('hrms.documents-policies') ? 'active' : '' }}"><a href="{{ route('hrms.documents-policies') }}">Documents &amp; Policies</a></li>
+                        </ul>
+                    </li>
+                @endif
+
+                <li class="main" style="padding: 6px 14px 0;">
+                    <span style="display:block; font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:rgba(255,255,255,0.65);">Module Menus</span>
+                </li>
+
                 @if(($s['canEmployeeView'] ?? false) || ($s['canEmployeeCreate'] ?? false) || ($s['canEmployeeUpdate'] ?? false) || ($s['canResignationApply'] ?? false) || ($s['canResignationSupervisorApprove'] ?? false) || ($s['canResignationFinalApprove'] ?? false) || ($s['canEmployeeStatusView'] ?? false) || ($s['canDepartmentView'] ?? false) || ($s['canDepartmentCreate'] ?? false) || ($s['canDesignationView'] ?? false) || ($s['canDesignationCreate'] ?? false))
                     <li id="menu-employees" data-id="menu-employees" class="main {{ ($s['isEmployees'] ?? false) ? 'active' : '' }}">
                         <a class="has-arrow" href="#" aria-expanded="{{ ($s['isEmployees'] ?? false) ? 'true' : 'false' }}">
@@ -129,30 +159,38 @@
                     </li>
                 @endif
 
-                <li id="menu-payroll" data-id="menu-payroll" class="main {{ request()->routeIs('salary-grades.*') ? 'active' : '' }}">
-                    <a class="has-arrow" href="#">
+                <li id="menu-payroll" data-id="menu-payroll" class="main {{ request()->routeIs('payroll-runs.*', 'salary-templates.*', 'salary-grades.*') ? 'active' : '' }}">
+                    <a class="has-arrow" href="#" aria-expanded="{{ request()->routeIs('payroll-runs.*', 'salary-templates.*', 'salary-grades.*') ? 'true' : 'false' }}">
                         <i class="icon-wallet"></i>
                         <span>Payroll</span>
                     </a>
-                    <ul aria-expanded="true">
-                        <li><a href="#">Payroll List</a></li>
-                        <li><a href="#">Generate Payroll</a></li>
-                        <li class="{{ request()->routeIs('salary-grades.*') ? 'active' : '' }}"><a href="{{ route('salary-grades.index') }}">Salary Grade</a></li>
-                        <li><a href="#">Salary Setup</a></li>
-                        <li><a href="#">Allowances</a></li>
-                        <li><a href="#">Deductions</a></li>
+                    <ul aria-expanded="{{ request()->routeIs('payroll-runs.*', 'salary-templates.*', 'salary-grades.*') ? 'true' : 'false' }}">
+                        <li class="{{ request()->routeIs('payroll-runs.index') ? 'active' : '' }}"><a href="{{ route('payroll-runs.index') }}">Payroll List</a></li>
+                        <li class="{{ request()->routeIs('payroll-runs.create') ? 'active' : '' }}"><a href="{{ route('payroll-runs.create') }}">Generate Payroll</a></li>
+                        <li class="{{ request()->routeIs('salary-grades.*') ? 'active' : '' }}"><a href="{{ route('salary-grades.index') }}">Salary Grades</a></li>
+                        <li class="{{ request()->routeIs('salary-templates.*') ? 'active' : '' }}"><a href="{{ route('salary-templates.index') }}">Salary Templates</a></li>
                     </ul>
                 </li>
 
-                <li id="menu-loan" data-id="menu-loan" class="main">
-                    <a class="has-arrow" href="#">
+                <li id="menu-loan" data-id="menu-loan" class="main {{ request()->routeIs('loans.*') ? 'active' : '' }}">
+                    <a class="has-arrow" href="#" aria-expanded="{{ request()->routeIs('loans.*') ? 'true' : 'false' }}">
                         <i class="icon-credit-card"></i>
                         <span>Loans</span>
                     </a>
-                    <ul aria-expanded="true">
-                        <li><a href="#">Loan List</a></li>
-                        <li><a href="#">Add Loan</a></li>
-                        <li><a href="#">Loan Approvals</a></li>
+                    <ul aria-expanded="{{ request()->routeIs('loans.*') ? 'true' : 'false' }}">
+                        <li class="{{ request()->routeIs('loans.index') ? 'active' : '' }}"><a href="{{ route('loans.index') }}">Loan List</a></li>
+                        <li class="{{ request()->routeIs('loans.create') ? 'active' : '' }}"><a href="{{ route('loans.create') }}">Add Loan</a></li>
+                    </ul>
+                </li>
+
+                <li id="menu-expenses" data-id="menu-expenses" class="main {{ request()->routeIs('expenses.*') ? 'active' : '' }}">
+                    <a class="has-arrow" href="#" aria-expanded="{{ request()->routeIs('expenses.*') ? 'true' : 'false' }}">
+                        <i class="icon-tag"></i>
+                        <span>Expenses</span>
+                    </a>
+                    <ul aria-expanded="{{ request()->routeIs('expenses.*') ? 'true' : 'false' }}">
+                        <li class="{{ request()->routeIs('expenses.index') ? 'active' : '' }}"><a href="{{ route('expenses.index') }}">Expense Claims</a></li>
+                        <li class="{{ request()->routeIs('expenses.create') ? 'active' : '' }}"><a href="{{ route('expenses.create') }}">Submit Expense</a></li>
                     </ul>
                 </li>
 
@@ -173,16 +211,16 @@
                     </li>
                 @endif
 
-                <li id="menu-reports" data-id="menu-reports" class="main">
-                    <a class="has-arrow" href="#">
+                <li id="menu-reports" data-id="menu-reports" class="main {{ request()->routeIs('reports.*') ? 'active' : '' }}">
+                    <a class="has-arrow" href="#" aria-expanded="{{ request()->routeIs('reports.*') ? 'true' : 'false' }}">
                         <i class="icon-chart"></i>
                         <span>Reports</span>
                     </a>
-                    <ul aria-expanded="true">
-                        <li><a href="#">Attendance Report</a></li>
-                        <li><a href="#">Leave Report</a></li>
-                        <li><a href="#">Payroll Report</a></li>
-                        <li><a href="#">Employee Report</a></li>
+                    <ul aria-expanded="{{ request()->routeIs('reports.*') ? 'true' : 'false' }}">
+                        <li class="{{ request()->routeIs('reports.attendance') ? 'active' : '' }}"><a href="{{ route('reports.attendance') }}">Attendance Report</a></li>
+                        <li class="{{ request()->routeIs('leave-reports.*') ? 'active' : '' }}"><a href="{{ route('leave-reports.index') }}">Leave Report</a></li>
+                        <li class="{{ request()->routeIs('reports.payroll') ? 'active' : '' }}"><a href="{{ route('reports.payroll') }}">Payroll Report</a></li>
+                        <li class="{{ request()->routeIs('reports.employee') ? 'active' : '' }}"><a href="{{ route('reports.employee') }}">Employee Report</a></li>
                     </ul>
                 </li>
 

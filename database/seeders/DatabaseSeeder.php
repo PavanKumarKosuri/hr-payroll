@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
             RolePermissionSeeder::class,
             SystemSettingsSeeder::class,
             AdminUserSeeder::class,
+            HrmsModuleSeeder::class,
         ]);
     }
 }

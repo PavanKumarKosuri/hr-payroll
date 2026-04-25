@@ -1,4 +1,4 @@
-@extends('layouts.auth', ['title' => 'ZerithonLabs | Change Password', 'heading' => 'Reset Password', 'subtitle' => 'Choose a new password for your account.'])
+@extends('layouts.auth', ['title' => 'Ravuri-HRMS | Change Password', 'heading' => 'Reset Password', 'subtitle' => 'Choose a new password for your account.'])
 
 @push('styles')
 <style>

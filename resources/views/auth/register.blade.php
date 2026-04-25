@@ -1,4 +1,4 @@
-@extends('layouts.auth', ['title' => 'ZerithonLabs | Create Account', 'heading' => 'Create Account', 'subtitle' => 'Set up a new ZerithonLabs account to get started.'])
+@extends('layouts.auth', ['title' => 'Ravuri-HRMS | Create Account', 'heading' => 'Create Account', 'subtitle' => 'Set up a new Ravuri-HRMS account to get started.'])
 
 @push('styles')
 <style>
